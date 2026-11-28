@@ -15,8 +15,10 @@
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "4.6.2",
     "@vue/tsconfig": "0.7.0",
+    "electron": "^45.5.0",
     "typescript": "5.7.3",
     "vite": "4.5.14",
     "vue-tsc": "2.2.12"
-  }
+  },
+  "main": "electron/main.cjs"
 }

@@ -29,5 +29,6 @@ def api_status():
     return {
         "app": "Taal",
         "backend": "connected",
-        "version": "0.1.0"
+        "version": "0.1.0",
+        "message": "Server is running successfully"
     }
