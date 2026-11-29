@@ -4,10 +4,15 @@
 
 ### Backend (`D:\coding\projects\Taal\backend`)
 ```powershell
-.venv\Scripts\poe dev      # Start FastAPI with auto-reload on port 8000
-.venv\Scripts\poe start    # Start without reload
-.venv\Scripts\poe freeze   # Sync requirements.txt from .venv
+.\.venv\Scripts\python.exe -m poethepoet dev            # FastAPI with auto-reload on port 8000
+.\.venv\Scripts\python.exe -m poethepoet start          # Start without reload
+.\.venv\Scripts\python.exe -m poethepoet test           # Run pytest
+.\.venv\Scripts\python.exe -m poethepoet openapi        # Regenerate backend/openapi.json
+.\.venv\Scripts\python.exe -m poethepoet openapi-check  # Fail if openapi.json is stale
+.\.venv\Scripts\python.exe -m poethepoet freeze         # Sync requirements.txt from .venv
 ```
+> Windows Application Control blocks the `poe.exe` / `uvicorn.exe` launcher stubs on the dev machine, so run Poe via `python -m poethepoet`. A PowerShell function `poe { & <venv python> -m poethepoet -C <backend> @args }` in `$PROFILE` restores the short form.
+> API docs: http://127.0.0.1:8000/docs
 
 ### Frontend (`D:\coding\projects\Taal\frontend`)
 ```powershell

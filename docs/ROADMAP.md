@@ -17,12 +17,9 @@ flowchart LR
 
 ## Phase 1: Project Foundation (`IN_PROGRESS`)
 - **Done:** FastAPI (`/`, `/health`, `/api/status`), Vue 3 + Vite (`App.vue`, `api.ts`), Electron security boilerplate.
+- **Also done:** root `.gitignore`; `backend/core/config.py` + `logging.py`; CORS for `localhost` and `127.0.0.1`; `VITE_API_URL` fallback; `HelloWorld.vue` removed; typed responses + committed `backend/openapi.json`; `npm run build` passes.
 - **Remaining Tasks:**
-  - Add root `.gitignore` (ignore `__pycache__/`, `*.pyc`, `.env`, `*.db`).
-  - Add `backend/core/config.py` (`pydantic-settings`) and `backend/core/logging.py`.
-  - Allow both `http://localhost:5173` and `http://127.0.0.1:5173` in `backend/main.py` CORS.
-  - Add `VITE_API_URL` fallback in `frontend/src/services/api.ts`; clean up unused `HelloWorld.vue`.
-  - Set up `pytest` + `backend/tests/test_health.py`.
+  - Install `pytest` + `httpx` in the venv and run `backend/tests/` (written, not yet run).
 - **Acceptance:** `pytest` passes; `npm run build` passes; frontend connects on both `localhost` and `127.0.0.1`.
 
 ## Phase 2: Local Music Player (`NOT_STARTED` — Deps: Phase 1)

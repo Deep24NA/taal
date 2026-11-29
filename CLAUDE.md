@@ -23,8 +23,9 @@
 5. Report completed, pending, and blocked tasks honestly.
 
 ## 4. Dev Commands
-- **Backend (`backend/`):** `.venv\Scripts\poe dev` (port 8000)
+- **Backend (`backend/`):** `.\.venv\Scripts\python.exe -m poethepoet dev` (port 8000). Use `python -m poethepoet` because Windows Application Control blocks the `poe.exe`/`uvicorn.exe` launcher stubs; tasks are `dev`, `start`, `test`, `openapi`, `openapi-check`, `install`, `freeze`.
+- **API docs:** http://127.0.0.1:8000/docs. After changing any endpoint or response model, run the `openapi` task to refresh `backend/openapi.json`.
 - **Frontend (`frontend/`):** `npm run dev` (http://localhost:5173) | `npm run build`
 
 ## 5. Next Recommended Task
-Complete **Phase 1** in [docs/ROADMAP.md](docs/ROADMAP.md): add root `.gitignore`, `backend/core/config.py` + logging, align CORS for `localhost` & `127.0.0.1`, add `VITE_API_URL` fallback in `frontend/src/services/api.ts`, and add `pytest` + `test_health.py`.
+Finish **Phase 1** in [docs/ROADMAP.md](docs/ROADMAP.md): install `pytest` + `httpx` in the venv and run the `test` task (tests are written in `backend/tests/` but not yet run), then start **Phase 2** (SQLite WAL setup + folder scanner).
