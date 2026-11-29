@@ -12,7 +12,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "poethepoet",
     "pytest",
     "httpx",  # required by FastAPI's TestClient
 ]
@@ -20,13 +19,3 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-
-# Scripts — run with `poe <task>` (like `npm run <script>`)
-[tool.poe.tasks]
-dev = { cmd = "python -m uvicorn main:app --reload --port 8000", help = "Start dev server with auto-reload" }
-start = { cmd = "python -m uvicorn main:app --host 0.0.0.0 --port 8000", help = "Start server without reload" }
-install = { cmd = "python -m pip install -r requirements.txt", help = "Install dependencies" }
-test = { cmd = "python -m pytest", help = "Run backend tests" }
-openapi = { cmd = "python -m scripts.export_openapi", help = "Export OpenAPI schema to backend/openapi.json" }
-openapi-check = { cmd = "python -m scripts.export_openapi --check", help = "Fail if openapi.json is out of date" }
-freeze = { shell = "python -m pip freeze > requirements.txt", help = "Save installed packages to requirements.txt" }
