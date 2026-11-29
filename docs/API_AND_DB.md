@@ -9,6 +9,8 @@
 | `GET` | `/health` | `{"status": "healthy"}` |
 | `GET` | `/api/status` | `{"app": "Taal", "backend": "connected", "version": "0.1.0", "message": "Server is running successfully"}` |
 
+**OpenAPI:** interactive docs at `http://127.0.0.1:8000/docs` (Swagger) and `/redoc`. The committed schema snapshot is `backend/openapi.json`; regenerate it with `poe openapi` after changing any endpoint or response model, and verify with `poe openapi-check`. Response models live in `backend/schemas/`.
+
 ### Proposed Endpoints (`PROPOSED` / `PLANNED`)
 | Domain | Endpoints | Phase |
 |---|---|---|

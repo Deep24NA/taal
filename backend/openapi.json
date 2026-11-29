@@ -1,0 +1,164 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Taal API",
+    "description": "Local-first AI DJ backend",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health check",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Backend connection status",
+        "description": "Used by the frontend to confirm it can reach the backend.",
+        "operationId": "api_status_api_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "examples": [
+              "healthy"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "RootResponse": {
+        "properties": {
+          "app": {
+            "type": "string",
+            "title": "App",
+            "examples": [
+              "Taal"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "examples": [
+              "running"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "app",
+          "status"
+        ],
+        "title": "RootResponse"
+      },
+      "StatusResponse": {
+        "properties": {
+          "app": {
+            "type": "string",
+            "title": "App",
+            "examples": [
+              "Taal"
+            ]
+          },
+          "backend": {
+            "type": "string",
+            "title": "Backend",
+            "examples": [
+              "connected"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "examples": [
+              "0.1.0"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "examples": [
+              "Server is running successfully"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "app",
+          "backend",
+          "version",
+          "message"
+        ],
+        "title": "StatusResponse"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "system",
+      "description": "Server liveness and connection status."
+    }
+  ]
+}
