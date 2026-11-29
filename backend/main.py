@@ -1,16 +1,25 @@
 ﻿
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from core.config import get_settings
+from core.logging import setup_logging
+
+settings = get_settings()
+setup_logging(settings.log_level)
+logger = logging.getLogger("taal")
 
 app = FastAPI(
     title="Taal API",
     description="Local-first AI DJ backend",
-    version="0.1.0",
+    version=settings.app_version,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

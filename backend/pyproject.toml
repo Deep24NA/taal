@@ -7,6 +7,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "python-dotenv",
+    "pydantic-settings",
 ]
 
 [dependency-groups]
